@@ -1,4 +1,4 @@
-name: Build Elsa PRO 2.0
+name: Build Elsa Designer 2.2
 
 on:
   push:
@@ -19,15 +19,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract PRO project
-        run: unzip -o ElsaInvoice-Pro-2.0.zip
+      - name: Extract Designer project
+        run: unzip -o ElsaInvoice-Designer-2.2.zip
 
-      - name: Build PRO APK
+      - name: Build Designer APK
         working-directory: ElsaInvoice
         run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Elsa-PRO-2.0-APK
+          name: Elsa-Designer-2.2-APK
           path: ElsaInvoice/app/build/outputs/apk/debug/app-debug.apk
           
